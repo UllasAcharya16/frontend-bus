@@ -1,0 +1,268 @@
+.passenger-page {
+  background-color: var(--bg-color, #0f172a);
+  color: var(--text-main, #f8fafc);
+  overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+#map-container {
+  height: 100vh;
+  width: 100vw;
+  z-index: 1;
+}
+
+/* Left Sidebar UI for Multiple Buses */
+.sidebar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  bottom: 20px;
+  width: 380px;
+  z-index: 1000;
+  background: var(--card-bg, rgba(30, 41, 59, 0.85));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-header {
+  padding: 25px 25px 15px 25px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.status {
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse 1.5s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse {
+  to {
+      box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.dest-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.dest-dropdown {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+  border-radius: 12px;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dest-dropdown:hover, .dest-dropdown:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.dest-dropdown option {
+  background: #1e293b;
+  color: white;
+  padding: 10px;
+}
+
+.bus-list {
+  padding: 15px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+/* Custom Scrollbar for Bus List */
+.bus-list::-webkit-scrollbar {
+  width: 6px;
+}
+.bus-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.bus-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.bus-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bus-card {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 15px;
+  transition: transform 0.2s ease;
+}
+
+.bus-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.bus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.bus-id {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.bus-loc {
+  font-size: 0.8rem;
+  color: var(--text-muted, #94a3b8);
+  margin-top: 2px;
+}
+
+.delay-badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.metric {
+  background: rgba(255,255,255,0.03);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.02);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  transition: background 0.3s ease;
+}
+
+.metric:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted, #94a3b8);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.eta-val { color: #f59e0b; }
+.arrived-val { color: #10b981; font-size: 1rem; }
+
+.crowd-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.c-dot { width: 10px; height: 10px; border-radius: 50%; }
+.c-low { background: #10b981; color: #10b981; }
+.c-med { background: #f59e0b; color: #f59e0b; }
+.c-high { background: #ef4444; color: #ef4444; }
+
+.bus-icon-marker {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.bus-icon-marker:hover {
+  transform: scale(1.1) translateY(-5px);
+}
+
+/* To avoid map container z-index issues with leaflet */
+.leaflet-container {
+  font-family: 'Outfit', sans-serif;
+}
+
+.back-link {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 16px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,0.1);
+  z-index: 2000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.back-link:hover {
+  background: white;
+  transform: translateX(-4px);
+}
+
+.text-green {
+  color: #10b981;
+}
